@@ -123,7 +123,7 @@ export const Navbar = ({ onSearchChange }) => {
                 </button>
                 <ul className="dropdown-menu dropdown-menu-dark dropdown-menu-end" aria-labelledby="userDropdown">
                   <li>
-                    <span className="dropdown-item-text text-muted small">
+                    <span className="dropdown-item-text nexus-text-secondary small">
                       {currentUser.correo} ({currentUser.rol})
                     </span>
                   </li>

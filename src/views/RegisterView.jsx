@@ -116,8 +116,8 @@ export const RegisterView = () => {
               <div className="d-inline-flex p-3 rounded-circle bg-primary bg-opacity-25 text-info mb-3">
                 <i className="bi bi-person-plus-fill fs-1"></i>
               </div>
-              <h2 className="fw-bold text-light mb-1">Crear Nueva Cuenta</h2>
-              <p className="text-muted small">
+              <h2 className="fw-bold text-white mb-1">Crear Nueva Cuenta</h2>
+              <p className="nexus-text-secondary small">
                 Únete a la comunidad de Hardware Nexus y accede a seguimiento de compras y ofertas
               </p>
             </div>
@@ -345,7 +345,7 @@ export const RegisterView = () => {
 
             {/* Enlace a Login */}
             <div className="text-center pt-3 border-top border-secondary">
-              <span className="text-muted small">¿Ya tienes una cuenta registrada? </span>
+              <span className="nexus-text-secondary small">¿Ya tienes una cuenta registrada? </span>
               <Link to="/login" className="text-info small fw-bold text-decoration-none">
                 Inicia sesión aquí
               </Link>

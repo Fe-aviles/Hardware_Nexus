@@ -41,8 +41,8 @@ export const ProductDetailView = () => {
       <div className="container py-5 text-center">
         <div className="card bg-dark border-secondary p-5">
           <i className="bi bi-exclamation-triangle fs-1 text-warning mb-3"></i>
-          <h3 className="text-light">Producto no encontrado</h3>
-          <p className="text-muted">El componente solicitado no existe o fue descontinuado.</p>
+          <h3 className="text-white">Producto no encontrado</h3>
+          <p className="nexus-text-secondary">El componente solicitado no existe o fue descontinuado.</p>
           <div>
             <Link to="/" className="btn btn-nexus">
               Volver al Catálogo
@@ -115,7 +115,7 @@ export const ProductDetailView = () => {
             {enOferta && precioOferta ? (
               <div className="d-flex align-items-baseline gap-3">
                 <span className="fs-2 fw-extrabold text-info">{formatPrice(precioOferta)}</span>
-                <span className="fs-5 text-muted text-decoration-line-through">{formatPrice(precio)}</span>
+                <span className="fs-5 nexus-text-subtle text-decoration-line-through">{formatPrice(precio)}</span>
                 <span className="badge bg-danger">Ahorras {formatPrice(precio - precioOferta)}</span>
               </div>
             ) : (
@@ -144,7 +144,7 @@ export const ProductDetailView = () => {
           {/* Selector de Cantidad y Botones de Compra */}
           <div className="card bg-dark border-secondary p-3 mb-4 rounded-3">
             <div className="d-flex align-items-center gap-3 mb-3">
-              <label className="text-muted small fw-bold">Cantidad:</label>
+              <label className="nexus-text-secondary small fw-bold">Cantidad:</label>
               <div className="input-group" style={{ width: "130px" }}>
                 <button
                   className="btn btn-outline-secondary text-light"
@@ -171,7 +171,7 @@ export const ProductDetailView = () => {
                   +
                 </button>
               </div>
-              <span className="text-muted small">Máx: {stock} unidades</span>
+              <span className="nexus-text-secondary small">Máx: {stock} unidades</span>
             </div>
 
             <div className="d-flex gap-3">

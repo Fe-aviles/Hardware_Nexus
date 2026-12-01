@@ -61,26 +61,26 @@ export const PaymentFailedView = () => {
               </button>
             </div>
 
-            <h6 className="text-light fw-bold mt-4 mb-3 border-bottom border-secondary pb-2">
+            <h6 className="text-white fw-bold mt-4 mb-3 border-bottom border-secondary pb-2">
               Detalle de compra
             </h6>
 
             {/* Datos del cliente */}
             <div className="row g-3 mb-3">
               <div className="col-12 col-md-4">
-                <label className="text-muted small d-block">Nombre*</label>
+                <label className="nexus-text-secondary small d-block mb-1">Nombre*</label>
                 <div className="p-2 bg-surface rounded border border-secondary text-light small">
                   {orden.cliente?.nombre || "pedro"}
                 </div>
               </div>
               <div className="col-12 col-md-4">
-                <label className="text-muted small d-block">Apellidos*</label>
+                <label className="nexus-text-secondary small d-block mb-1">Apellidos*</label>
                 <div className="p-2 bg-surface rounded border border-secondary text-light small">
                   {orden.cliente?.apellidos || "hacker"}
                 </div>
               </div>
               <div className="col-12 col-md-4">
-                <label className="text-muted small d-block">Correo*</label>
+                <label className="nexus-text-secondary small d-block mb-1">Correo*</label>
                 <div className="p-2 bg-surface rounded border border-secondary text-light small">
                   {orden.cliente?.correo || "pedro.hacker20@example.com"}
                 </div>
@@ -88,34 +88,34 @@ export const PaymentFailedView = () => {
             </div>
 
             {/* Dirección de entrega */}
-            <h6 className="text-light fw-bold mt-3 mb-2">Dirección de entrega de los productos</h6>
+            <h6 className="text-white fw-bold mt-3 mb-2">Dirección de entrega de los productos</h6>
             <div className="row g-3 mb-3">
               <div className="col-12 col-md-7">
-                <label className="text-muted small d-block">Calle*</label>
+                <label className="nexus-text-secondary small d-block mb-1">Calle*</label>
                 <div className="p-2 bg-surface rounded border border-secondary text-light small">
                   {orden.despacho?.calle || "Los crisantemos, Edificio Norte"}
                 </div>
               </div>
               <div className="col-12 col-md-5">
-                <label className="text-muted small d-block">Departamento (opcional)</label>
+                <label className="nexus-text-secondary small d-block mb-1">Departamento (opcional)</label>
                 <div className="p-2 bg-surface rounded border border-secondary text-light small">
                   {orden.despacho?.depto || "Depto 603"}
                 </div>
               </div>
               <div className="col-12 col-md-6">
-                <label className="text-muted small d-block">Región*</label>
+                <label className="nexus-text-secondary small d-block mb-1">Región*</label>
                 <div className="p-2 bg-surface rounded border border-secondary text-light small">
                   {orden.despacho?.region || "Región Metropolitana de Santiago"}
                 </div>
               </div>
               <div className="col-12 col-md-6">
-                <label className="text-muted small d-block">Comuna*</label>
+                <label className="nexus-text-secondary small d-block mb-1">Comuna*</label>
                 <div className="p-2 bg-surface rounded border border-secondary text-light small">
                   {orden.despacho?.comuna || "Cerrillos"}
                 </div>
               </div>
               <div className="col-12">
-                <label className="text-muted small d-block">Indicaciones para la entrega (opcional)</label>
+                <label className="nexus-text-secondary small d-block mb-1">Indicaciones para la entrega (opcional)</label>
                 <div className="p-2 bg-surface rounded border border-secondary text-light small fst-italic">
                   {orden.despacho?.indicaciones || "El martes no estaremos en el depto, pero puede dejárselo con el conserje."}
                 </div>
@@ -124,8 +124,8 @@ export const PaymentFailedView = () => {
 
             {/* Tabla de Productos */}
             <div className="table-responsive mb-4 pt-3 border-top border-secondary">
-              <table className="table table-dark table-hover align-middle mb-0 border border-secondary">
-                <thead className="table-secondary text-uppercase small">
+              <table className="table table-dark table-nexus table-hover align-middle mb-0 border border-secondary">
+                <thead className="table-nexus-head text-uppercase small">
                   <tr>
                     <th scope="col" style={{ width: "70px" }}>Imagen</th>
                     <th scope="col">Nombre</th>
@@ -149,10 +149,10 @@ export const PaymentFailedView = () => {
                           }}
                         />
                       </td>
-                      <td className="small fw-semibold text-light">{item.nombre}</td>
+                      <td className="small fw-semibold text-white">{item.nombre}</td>
                       <td className="text-center small text-info">{formatPrice(item.precio)}</td>
-                      <td className="text-center small">{item.cantidad}</td>
-                      <td className="text-end small fw-bold text-light">{formatPrice(item.precio * item.cantidad)}</td>
+                      <td className="text-center small text-white">{item.cantidad}</td>
+                      <td className="text-end small fw-bold text-white">{formatPrice(item.precio * item.cantidad)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -167,7 +167,7 @@ export const PaymentFailedView = () => {
             </div>
 
             <div className="text-center mt-3">
-              <Link to="/carrito" className="text-muted small text-decoration-none">
+              <Link to="/carrito" className="nexus-link-secondary small text-decoration-none">
                 <i className="bi bi-arrow-left me-1"></i> Modificar productos en el carrito
               </Link>
             </div>

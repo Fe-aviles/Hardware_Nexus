@@ -50,11 +50,11 @@ export const PaymentSuccessView = () => {
             <div className="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center mb-4 pb-3 border-bottom border-secondary">
               <div className="d-flex align-items-center gap-2">
                 <i className="bi bi-check-circle-fill text-success fs-3"></i>
-                <h4 className="fw-bold text-light mb-0" data-testid="success-title">
+                <h4 className="fw-bold text-white mb-0" data-testid="success-title">
                   Se ha realizado la compra. nro #{orden.numeroBoleta || "20240705"}
                 </h4>
               </div>
-              <div className="text-muted small mt-2 mt-sm-0" data-testid="success-order-code">
+              <div className="nexus-text-secondary small mt-2 mt-sm-0" data-testid="success-order-code">
                 Código orden: <strong className="text-info">{orden.codigoOrden || "ORDER12345"}</strong>
               </div>
             </div>
@@ -70,22 +70,22 @@ export const PaymentSuccessView = () => {
 
             {/* Información del cliente */}
             <div className="mb-4">
-              <div className="text-muted small mb-2">Comprueba la siguiente información</div>
+              <div className="nexus-text-secondary small mb-2">Comprueba la siguiente información</div>
               <div className="row g-3">
                 <div className="col-12 col-md-4">
-                  <label className="text-muted small d-block">Nombre*</label>
+                  <label className="nexus-text-secondary small d-block mb-1">Nombre*</label>
                   <div className="p-2 bg-surface rounded border border-secondary text-light small fw-semibold">
                     {orden.cliente?.nombre || "N/A"}
                   </div>
                 </div>
                 <div className="col-12 col-md-4">
-                  <label className="text-muted small d-block">Apellidos*</label>
+                  <label className="nexus-text-secondary small d-block mb-1">Apellidos*</label>
                   <div className="p-2 bg-surface rounded border border-secondary text-light small fw-semibold">
                     {orden.cliente?.apellidos || "N/A"}
                   </div>
                 </div>
                 <div className="col-12 col-md-4">
-                  <label className="text-muted small d-block">Correo*</label>
+                  <label className="nexus-text-secondary small d-block mb-1">Correo*</label>
                   <div className="p-2 bg-surface rounded border border-secondary text-light small fw-semibold">
                     {orden.cliente?.correo || "N/A"}
                   </div>
@@ -95,34 +95,34 @@ export const PaymentSuccessView = () => {
 
             {/* Dirección de entrega de los productos */}
             <div className="mb-4 pt-3 border-top border-secondary">
-              <h6 className="text-light fw-bold mb-3">Dirección de entrega de los productos</h6>
+              <h6 className="text-white fw-bold mb-3">Dirección de entrega de los productos</h6>
               <div className="row g-3">
                 <div className="col-12 col-md-7">
-                  <label className="text-muted small d-block">Calle*</label>
+                  <label className="nexus-text-secondary small d-block mb-1">Calle*</label>
                   <div className="p-2 bg-surface rounded border border-secondary text-light small">
                     {orden.despacho?.calle || "N/A"}
                   </div>
                 </div>
                 <div className="col-12 col-md-5">
-                  <label className="text-muted small d-block">Departamento (opcional)</label>
+                  <label className="nexus-text-secondary small d-block mb-1">Departamento (opcional)</label>
                   <div className="p-2 bg-surface rounded border border-secondary text-light small">
                     {orden.despacho?.depto || "Sin departamento"}
                   </div>
                 </div>
                 <div className="col-12 col-md-6">
-                  <label className="text-muted small d-block">Región*</label>
+                  <label className="nexus-text-secondary small d-block mb-1">Región*</label>
                   <div className="p-2 bg-surface rounded border border-secondary text-light small">
                     {orden.despacho?.region || "N/A"}
                   </div>
                 </div>
                 <div className="col-12 col-md-6">
-                  <label className="text-muted small d-block">Comuna*</label>
+                  <label className="nexus-text-secondary small d-block mb-1">Comuna*</label>
                   <div className="p-2 bg-surface rounded border border-secondary text-light small">
                     {orden.despacho?.comuna || "N/A"}
                   </div>
                 </div>
                 <div className="col-12">
-                  <label className="text-muted small d-block">Indicaciones para la entrega (opcional)</label>
+                  <label className="nexus-text-secondary small d-block mb-1">Indicaciones para la entrega (opcional)</label>
                   <div className="p-2 bg-surface rounded border border-secondary text-light small fst-italic">
                     {orden.despacho?.indicaciones || "Ninguna especificada."}
                   </div>
@@ -132,8 +132,8 @@ export const PaymentSuccessView = () => {
 
             {/* Resumen de Productos */}
             <div className="table-responsive mb-4 pt-3 border-top border-secondary">
-              <table className="table table-dark table-hover align-middle mb-0 border border-secondary">
-                <thead className="table-secondary text-uppercase small">
+              <table className="table table-dark table-nexus table-hover align-middle mb-0 border border-secondary">
+                <thead className="table-nexus-head text-uppercase small">
                   <tr>
                     <th scope="col" style={{ width: "70px" }}>Imagen</th>
                     <th scope="col">Nombre</th>
@@ -157,10 +157,10 @@ export const PaymentSuccessView = () => {
                           }}
                         />
                       </td>
-                      <td className="small fw-semibold text-light">{item.nombre}</td>
+                      <td className="small fw-semibold text-white">{item.nombre}</td>
                       <td className="text-center small text-info">{formatPrice(item.precio)}</td>
-                      <td className="text-center small">{item.cantidad}</td>
-                      <td className="text-end small fw-bold text-light">{formatPrice(item.precio * item.cantidad)}</td>
+                      <td className="text-center small text-white">{item.cantidad}</td>
+                      <td className="text-end small fw-bold text-white">{formatPrice(item.precio * item.cantidad)}</td>
                     </tr>
                   ))}
                 </tbody>
