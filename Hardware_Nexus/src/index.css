@@ -1,0 +1,523 @@
+/* ==========================================================================
+   Hardware Nexus - Design System & Modern Responsive UI
+   Theme: Elegant Dark Purple / Glassmorphism Accents
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root,
+[data-bs-theme="dark"] {
+  --primary-color: #5b21b6;
+  --primary-hover: #4c1d95;
+  --primary-light: #7c3aed;
+  --primary-glow: rgba(124, 58, 237, 0.25);
+  
+  --accent-color: #10b981;
+  --accent-warning: #f59e0b;
+  --accent-danger: #ef4444;
+
+  --bg-main: #0f172a;
+  --bg-surface: #1e293b;
+  --bg-card: #1e293b;
+  --bg-subtle: #334155;
+  --border-color: #334155;
+
+  --text-main: #f8fafc;
+  --text-muted: #cbd5e1;
+  --text-secondary-readable: #cbd5e1;
+  --text-subtle: #94a3b8;
+  --text-light: #ffffff;
+
+  /* Sobrescritura de tokens Bootstrap 5.3 para modo oscuro de alto contraste */
+  --bs-body-color: #f8fafc;
+  --bs-body-bg: #0f172a;
+  --bs-emphasis-color: #ffffff;
+  --bs-heading-color: #ffffff;
+  --bs-secondary-color: #cbd5e1;
+  --bs-tertiary-color: #94a3b8;
+  --bs-light-text-emphasis: #e2e8f0;
+  --bs-border-color: #334155;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.35);
+  --shadow-glow: 0 0 20px rgba(124, 58, 237, 0.3);
+
+  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* Navbar Custom */
+.navbar-nexus {
+  background: rgba(15, 23, 42, 0.92) !important;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.85rem 1rem;
+}
+
+.brand-badge {
+  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+  color: #fff;
+  font-weight: 800;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.5px;
+}
+
+/* Botones Nexus */
+.btn-nexus {
+  background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 1.4rem;
+  font-weight: 600;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-nexus:hover {
+  background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
+.btn-nexus-outline {
+  background: transparent;
+  color: #c4b5fd;
+  border: 1px solid #7c3aed;
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 1.3rem;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.btn-nexus-outline:hover {
+  background: #7c3aed;
+  color: #ffffff;
+}
+
+/* Tarjeta de Producto */
+.product-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: var(--transition);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md), 0 0 15px rgba(124, 58, 237, 0.2);
+  border-color: var(--primary-light);
+}
+
+.product-card .img-container {
+  height: 220px;
+  background: #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.product-card .img-container img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  transition: var(--transition);
+}
+
+.product-card:hover .img-container img {
+  transform: scale(1.06);
+}
+
+.badge-offer {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.3rem 0.6rem;
+  border-radius: 9999px;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.4);
+}
+
+.badge-category {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(30, 41, 59, 0.85);
+  backdrop-filter: blur(4px);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+}
+
+.product-card .card-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.product-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #f1f5f9;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.product-price {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #38bdf8;
+  margin-bottom: 0.25rem;
+}
+
+.product-old-price {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  text-decoration: line-through;
+  margin-right: 0.5rem;
+}
+
+.stock-indicator {
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.stock-indicator.in-stock {
+  color: #34d399;
+}
+
+.stock-indicator.low-stock {
+  color: #fbbf24;
+}
+
+.stock-indicator.out-of-stock {
+  color: #f87171;
+}
+
+/* Toast Notification Flotante */
+.nexus-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1090;
+  background: #1e293b;
+  border: 1px solid var(--primary-light);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 15px rgba(124, 58, 237, 0.3);
+  color: #f8fafc;
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  animation: slideInUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideInUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Banner Hero */
+.hero-banner {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95)),
+              radial-gradient(circle at top right, rgba(124, 58, 237, 0.25), transparent);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 3rem 2rem;
+  margin-bottom: 2.5rem;
+  box-shadow: var(--shadow-md);
+}
+
+/* Badges y elementos de tabla */
+.table-nexus,
+.table-dark {
+  --bs-table-bg: #1e293b;
+  --bs-table-color: #f8fafc;
+  --bs-table-border-color: #334155;
+  --bs-table-hover-bg: #273549;
+  --bs-table-hover-color: #ffffff;
+  --bs-table-striped-bg: #172032;
+  --bs-table-striped-color: #f8fafc;
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  border-color: var(--border-color);
+}
+
+.table-nexus th,
+.table-dark > thead.table-nexus-head > tr > th,
+.table-dark > thead.table-secondary > tr > th {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+  border-bottom: 2px solid #334155 !important;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+}
+
+.table-dark > tbody > tr > td {
+  color: #f1f5f9;
+  border-color: #334155;
+}
+
+/* ==========================================================================
+   4. MEJORAS DE CONTRASTE Y VISIBILIDAD DE TEXTOS Y FORMULARIOS (DARK THEME)
+   ========================================================================== */
+
+/* Utilidades de superficie y tipografía */
+.bg-main {
+  background-color: var(--bg-main) !important;
+}
+
+.bg-surface {
+  background-color: var(--bg-surface) !important;
+  color: var(--text-main);
+}
+
+.fw-extrabold {
+  font-weight: 800 !important;
+}
+
+.extra-small {
+  font-size: 0.75rem;
+}
+
+/* Superficies de tarjetas y modales oscuros */
+.card.bg-dark,
+.modal-content.bg-dark {
+  background-color: var(--bg-card) !important;
+  color: var(--text-main);
+  border-color: var(--border-color) !important;
+}
+
+/* Textos secundarios, muted y semánticos con alto contraste sobre fondo oscuro */
+.text-muted,
+.text-body-secondary,
+.form-text {
+  color: #cbd5e1 !important;
+}
+
+.text-secondary {
+  color: #cbd5e1 !important;
+}
+
+.text-success {
+  color: #34d399 !important;
+}
+
+.text-danger {
+  color: #f87171 !important;
+}
+
+.nexus-text-secondary {
+  color: #cbd5e1 !important;
+}
+
+.nexus-text-subtle {
+  color: #94a3b8 !important;
+}
+
+.nexus-link-secondary {
+  color: #cbd5e1 !important;
+  transition: color 0.2s ease;
+}
+
+.nexus-link-secondary:hover {
+  color: #38bdf8 !important;
+  text-decoration: underline !important;
+}
+
+/* Enlaces del Navbar con contraste claro */
+.navbar-nexus .nav-link {
+  color: #e2e8f0 !important;
+  font-weight: 500;
+}
+
+.navbar-nexus .nav-link:hover,
+.navbar-nexus .nav-link.active {
+  color: #ffffff !important;
+}
+
+.dropdown-menu-dark .dropdown-item-text {
+  color: #cbd5e1 !important;
+}
+
+/* Botones secundarios y badges legibles en modo oscuro */
+.btn-outline-secondary {
+  color: #e2e8f0;
+  border-color: #64748b;
+}
+
+.btn-outline-secondary:hover,
+.btn-outline-secondary:focus {
+  color: #ffffff;
+  background-color: #475569;
+  border-color: #64748b;
+}
+
+.badge.bg-secondary {
+  background-color: #475569 !important;
+  color: #f8fafc !important;
+}
+
+.alert-secondary {
+  background-color: #162032 !important;
+  border-color: #475569 !important;
+  color: #e2e8f0 !important;
+}
+
+/* Placeholders de alta visibilidad para inputs */
+::placeholder {
+  color: #94a3b8 !important;
+  opacity: 1 !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #94a3b8 !important;
+  opacity: 1 !important;
+}
+
+/* Estilos de input en tema oscuro */
+.form-control.bg-dark,
+.form-select.bg-dark {
+  background-color: #0b1120 !important;
+  color: #f8fafc !important;
+  border-color: #475569 !important;
+}
+
+.form-control.bg-dark:focus,
+.form-select.bg-dark:focus {
+  background-color: #0f172a !important;
+  color: #ffffff !important;
+  border-color: var(--primary-light) !important;
+  box-shadow: 0 0 0 0.25rem rgba(124, 58, 237, 0.25) !important;
+}
+
+/* Enlaces y textos del Footer con contraste nítido */
+footer.bg-dark {
+  background-color: #0b0f19 !important;
+  border-top-color: #334155 !important;
+}
+
+footer a.footer-link {
+  color: #cbd5e1 !important;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+footer a.footer-link:hover {
+  color: #38bdf8 !important;
+}
+
+footer .footer-text-secondary {
+  color: #cbd5e1 !important;
+}
+
+/* Breadcrumbs con alta visibilidad */
+.breadcrumb .breadcrumb-item a {
+  color: #93c5fd !important;
+  font-weight: 500;
+}
+
+.breadcrumb .breadcrumb-item a:hover {
+  color: #60a5fa !important;
+  text-decoration: underline !important;
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+  color: #cbd5e1 !important;
+}
+
+/* Badges y tarjetas de especificaciones técnicas legibles */
+.badge-nexus-id {
+  background-color: #0b1120 !important;
+  color: #38bdf8 !important;
+  border: 1px solid #334155 !important;
+  font-weight: 600 !important;
+}
+
+.specs-container {
+  background-color: #0b1120 !important;
+  border: 1px solid #334155 !important;
+  color: #e2e8f0 !important;
+  font-weight: 500 !important;
+  line-height: 1.7;
+}
+
+/* Botones de acción en Navbar perfectamente alineados */
+.btn-nav-action {
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+

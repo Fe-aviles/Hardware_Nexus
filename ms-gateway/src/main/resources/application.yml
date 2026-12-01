@@ -1,0 +1,77 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ms-gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: false
+          lower-case-service-id: true
+      routes:
+        # Rutas de Autenticacion y Usuarios -> ms-auth
+        - id: ms-auth-auth
+          uri: lb://ms-auth
+          predicates:
+            - Path=/v1/auth/**
+        - id: ms-auth-usuarios
+          uri: lb://ms-auth
+          predicates:
+            - Path=/v1/usuarios/**
+
+        # Rutas de Tienda, Catalogo y Pedidos -> ms-tienda
+        - id: ms-tienda-productos
+          uri: lb://ms-tienda
+          predicates:
+            - Path=/v1/productos/**
+        - id: ms-tienda-pedidos
+          uri: lb://ms-tienda
+          predicates:
+            - Path=/v1/pedidos/**
+
+        # Rutas de Documentacion Swagger
+        - id: ms-auth-swagger
+          uri: lb://ms-auth
+          predicates:
+            - Path=/v1/auth-docs/**
+        - id: ms-tienda-swagger
+          uri: lb://ms-tienda
+          predicates:
+            - Path=/v1/tienda-docs/**
+
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:5173"
+              - "http://127.0.0.1:5173"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - PATCH
+              - OPTIONS
+            allowedHeaders:
+              - "*"
+            exposedHeaders:
+              - "Authorization"
+              - "Content-Disposition"
+            allowCredentials: true
+            maxAge: 3600
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
+
+logging:
+  level:
+    org.springframework.cloud.gateway: INFO
+    org.springframework.web.cors: DEBUG
