@@ -170,8 +170,8 @@ export const CheckoutView = () => {
       <div className="container py-5 text-center" data-testid="checkout-empty-cart">
         <div className="card bg-dark border-secondary p-5 shadow-lg mx-auto" style={{ maxWidth: "580px" }}>
           <i className="bi bi-cart-x fs-1 text-warning mb-3"></i>
-          <h3 className="fw-bold text-light mb-2">No hay productos para pagar</h3>
-          <p className="text-muted mb-4">
+          <h3 className="fw-bold text-white mb-2">No hay productos para pagar</h3>
+          <p className="nexus-text-secondary mb-4">
             Tu carrito de compras está actualmente vacío. Agrega componentes desde la tienda para proceder al checkout.
           </p>
           <div>
@@ -193,8 +193,8 @@ export const CheckoutView = () => {
             {/* Header y Resumen de Carrito */}
             <div className="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center mb-4 pb-3 border-bottom border-secondary gap-3">
               <div>
-                <h3 className="fw-bold text-light mb-1">Carrito de compra</h3>
-                <span className="text-muted small">Completa la siguiente información para finalizar tu pedido</span>
+                <h3 className="fw-bold text-white mb-1">Carrito de compra</h3>
+                <span className="nexus-text-secondary small">Completa la siguiente información para finalizar tu pedido</span>
               </div>
               <div
                 className="badge bg-primary fs-5 px-3 py-2 rounded-3 shadow-sm"
@@ -214,7 +214,7 @@ export const CheckoutView = () => {
               </div>
             ) : (
               <div className="alert alert-secondary py-2 d-flex align-items-center justify-content-between mb-4">
-                <div className="small text-muted">
+                <div className="small text-light">
                   <i className="bi bi-info-circle me-1"></i> ¿Tienes cuenta en Hardware Nexus?{" "}
                   <Link to="/login?redirect=/checkout" className="text-info fw-bold text-decoration-none">
                     Inicia sesión
@@ -226,8 +226,8 @@ export const CheckoutView = () => {
 
             {/* Tabla de Productos del Checkout */}
             <div className="table-responsive mb-4">
-              <table className="table table-dark table-hover align-middle mb-0 border border-secondary">
-                <thead className="table-secondary text-uppercase small">
+              <table className="table table-dark table-nexus table-hover align-middle mb-0 border border-secondary">
+                <thead className="table-nexus-head text-uppercase small">
                   <tr>
                     <th scope="col" style={{ width: "70px" }}>Imagen</th>
                     <th scope="col">Nombre</th>
@@ -251,10 +251,10 @@ export const CheckoutView = () => {
                           }}
                         />
                       </td>
-                      <td className="fw-semibold text-light small">{item.nombre}</td>
+                      <td className="fw-semibold text-white small">{item.nombre}</td>
                       <td className="text-center small text-info">{formatPrice(item.precio)}</td>
-                      <td className="text-center small">{item.cantidad}</td>
-                      <td className="text-end small fw-bold text-light">{formatPrice(item.precio * item.cantidad)}</td>
+                      <td className="text-center small text-white">{item.cantidad}</td>
+                      <td className="text-end small fw-bold text-white">{formatPrice(item.precio * item.cantidad)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -273,8 +273,8 @@ export const CheckoutView = () => {
             <form onSubmit={handleProcessPayment} data-testid="checkout-form" noValidate>
               {/* Sección 1: Información del Cliente */}
               <div className="mb-4">
-                <h5 className="text-light fw-bold mb-1">Información del cliente</h5>
-                <p className="text-muted small mb-3">Completa la siguiente información</p>
+                <h5 className="text-white fw-bold mb-1">Información del cliente</h5>
+                <p className="nexus-text-secondary small mb-3">Completa la siguiente información</p>
 
                 <div className="row g-3">
                   <div className="col-12 col-md-6">
@@ -332,8 +332,8 @@ export const CheckoutView = () => {
 
               {/* Sección 2: Dirección de Entrega */}
               <div className="mb-4 pt-3 border-top border-secondary">
-                <h5 className="text-light fw-bold mb-1">Dirección de entrega de los productos</h5>
-                <p className="text-muted small mb-3">Ingresa dirección de forma detallada</p>
+                <h5 className="text-white fw-bold mb-1">Dirección de entrega de los productos</h5>
+                <p className="nexus-text-secondary small mb-3">Ingresa dirección de forma detallada</p>
 
                 <div className="row g-3">
                   <div className="col-12 col-md-7">
@@ -444,7 +444,7 @@ export const CheckoutView = () => {
                         />
                         <span className="fw-semibold text-light">Webpay Plus</span>
                       </div>
-                      <small className="text-muted mt-2 d-block">Tarjetas de Débito, Crédito y Redcompra Transbank</small>
+                      <small className="nexus-text-secondary mt-2 d-block">Tarjetas de Débito, Crédito y Redcompra Transbank</small>
                     </label>
                   </div>
                   <div className="col-12 col-md-4">
@@ -460,7 +460,7 @@ export const CheckoutView = () => {
                         />
                         <span className="fw-semibold text-light">Transferencia</span>
                       </div>
-                      <small className="text-muted mt-2 d-block">Transferencia bancaria directa con comprobante</small>
+                      <small className="nexus-text-secondary mt-2 d-block">Transferencia bancaria directa con comprobante</small>
                     </label>
                   </div>
                   <div className="col-12 col-md-4">
@@ -476,7 +476,7 @@ export const CheckoutView = () => {
                         />
                         <span className="fw-semibold text-light">Crédito Directo</span>
                       </div>
-                      <small className="text-muted mt-2 d-block">Hasta 12 cuotas sin interés en Hardware Nexus</small>
+                      <small className="nexus-text-secondary mt-2 d-block">Hasta 12 cuotas sin interés en Hardware Nexus</small>
                     </label>
                   </div>
                 </div>

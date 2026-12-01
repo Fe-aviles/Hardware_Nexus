@@ -5,7 +5,8 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
-:root {
+:root,
+[data-bs-theme="dark"] {
   --primary-color: #5b21b6;
   --primary-hover: #4c1d95;
   --primary-light: #7c3aed;
@@ -22,8 +23,20 @@
   --border-color: #334155;
 
   --text-main: #f8fafc;
-  --text-muted: #94a3b8;
+  --text-muted: #cbd5e1;
+  --text-secondary-readable: #cbd5e1;
+  --text-subtle: #94a3b8;
   --text-light: #ffffff;
+
+  /* Sobrescritura de tokens Bootstrap 5.3 para modo oscuro de alto contraste */
+  --bs-body-color: #f8fafc;
+  --bs-body-bg: #0f172a;
+  --bs-emphasis-color: #ffffff;
+  --bs-heading-color: #ffffff;
+  --bs-secondary-color: #cbd5e1;
+  --bs-tertiary-color: #94a3b8;
+  --bs-light-text-emphasis: #e2e8f0;
+  --bs-border-color: #334155;
 
   --radius-sm: 8px;
   --radius-md: 14px;
@@ -279,23 +292,144 @@ main {
 }
 
 /* Badges y elementos de tabla */
-.table-nexus {
+.table-nexus,
+.table-dark {
+  --bs-table-bg: #1e293b;
+  --bs-table-color: #f8fafc;
+  --bs-table-border-color: #334155;
+  --bs-table-hover-bg: #273549;
+  --bs-table-hover-color: #ffffff;
+  --bs-table-striped-bg: #172032;
+  --bs-table-striped-color: #f8fafc;
   background-color: var(--bg-card);
   color: var(--text-main);
   border-color: var(--border-color);
 }
 
-.table-nexus th {
-  background-color: #0f172a;
-  color: #94a3b8;
-  font-size: 0.85rem;
+.table-nexus th,
+.table-dark > thead.table-nexus-head > tr > th,
+.table-dark > thead.table-secondary > tr > th {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+  border-bottom: 2px solid #334155 !important;
+  font-size: 0.8rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.05em;
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+}
+
+.table-dark > tbody > tr > td {
+  color: #f1f5f9;
+  border-color: #334155;
 }
 
 /* ==========================================================================
    4. MEJORAS DE CONTRASTE Y VISIBILIDAD DE TEXTOS Y FORMULARIOS (DARK THEME)
    ========================================================================== */
+
+/* Utilidades de superficie y tipografía */
+.bg-main {
+  background-color: var(--bg-main) !important;
+}
+
+.bg-surface {
+  background-color: var(--bg-surface) !important;
+  color: var(--text-main);
+}
+
+.fw-extrabold {
+  font-weight: 800 !important;
+}
+
+.extra-small {
+  font-size: 0.75rem;
+}
+
+/* Superficies de tarjetas y modales oscuros */
+.card.bg-dark,
+.modal-content.bg-dark {
+  background-color: var(--bg-card) !important;
+  color: var(--text-main);
+  border-color: var(--border-color) !important;
+}
+
+/* Textos secundarios, muted y semánticos con alto contraste sobre fondo oscuro */
+.text-muted,
+.text-body-secondary,
+.form-text {
+  color: #cbd5e1 !important;
+}
+
+.text-secondary {
+  color: #cbd5e1 !important;
+}
+
+.text-success {
+  color: #34d399 !important;
+}
+
+.text-danger {
+  color: #f87171 !important;
+}
+
+.nexus-text-secondary {
+  color: #cbd5e1 !important;
+}
+
+.nexus-text-subtle {
+  color: #94a3b8 !important;
+}
+
+.nexus-link-secondary {
+  color: #cbd5e1 !important;
+  transition: color 0.2s ease;
+}
+
+.nexus-link-secondary:hover {
+  color: #38bdf8 !important;
+  text-decoration: underline !important;
+}
+
+/* Enlaces del Navbar con contraste claro */
+.navbar-nexus .nav-link {
+  color: #e2e8f0 !important;
+  font-weight: 500;
+}
+
+.navbar-nexus .nav-link:hover,
+.navbar-nexus .nav-link.active {
+  color: #ffffff !important;
+}
+
+.dropdown-menu-dark .dropdown-item-text {
+  color: #cbd5e1 !important;
+}
+
+/* Botones secundarios y badges legibles en modo oscuro */
+.btn-outline-secondary {
+  color: #e2e8f0;
+  border-color: #64748b;
+}
+
+.btn-outline-secondary:hover,
+.btn-outline-secondary:focus {
+  color: #ffffff;
+  background-color: #475569;
+  border-color: #64748b;
+}
+
+.badge.bg-secondary {
+  background-color: #475569 !important;
+  color: #f8fafc !important;
+}
+
+.alert-secondary {
+  background-color: #162032 !important;
+  border-color: #475569 !important;
+  color: #e2e8f0 !important;
+}
 
 /* Placeholders de alta visibilidad para inputs */
 ::placeholder {
@@ -357,7 +491,7 @@ footer .footer-text-secondary {
 }
 
 .breadcrumb-item + .breadcrumb-item::before {
-  color: #94a3b8 !important;
+  color: #cbd5e1 !important;
 }
 
 /* Badges y tarjetas de especificaciones técnicas legibles */

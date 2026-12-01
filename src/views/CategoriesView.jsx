@@ -51,8 +51,8 @@ export const CategoriesView = () => {
   return (
     <div className="container py-5">
       <div className="text-center mb-5">
-        <h2 className="fw-extrabold text-light mb-2">Explora por Categorías</h2>
-        <p className="text-muted">Encuentra los componentes ideales para armar o actualizar tu PC gamer.</p>
+        <h2 className="fw-extrabold text-white mb-2">Explora por Categorías</h2>
+        <p className="nexus-text-secondary">Encuentra los componentes ideales para armar o actualizar tu PC gamer.</p>
       </div>
 
       {/* Grid de Tarjetas de Categoría según Anexo 1 (Figura 4) */}
@@ -72,8 +72,8 @@ export const CategoriesView = () => {
                 <div className="mb-3">
                   <i className={`bi ${cat.includes("Procesador") ? "bi-cpu" : "bi-gpu-card"} fs-1 text-info`}></i>
                 </div>
-                <h4 className="fw-bold text-light mb-1">{cat}</h4>
-                <p className="text-muted small mb-3">{count} productos disponibles</p>
+                <h4 className="fw-bold text-white mb-1">{cat}</h4>
+                <p className="nexus-text-secondary small mb-3">{count} productos disponibles</p>
                 <div>
                   <button className={`btn btn-sm ${isActive ? "btn-primary" : "btn-outline-light"}`}>
                     {isActive ? "Viendo ahora" : "Ver productos"}

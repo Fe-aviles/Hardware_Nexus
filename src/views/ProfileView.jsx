@@ -24,8 +24,8 @@ export const ProfileView = () => {
       <div className="container py-5 text-center">
         <div className="card bg-dark border-secondary p-5 shadow-lg mx-auto" style={{ maxWidth: "540px" }}>
           <i className="bi bi-shield-lock fs-1 text-warning mb-3"></i>
-          <h3 className="fw-bold text-light mb-2">Acceso Restringido</h3>
-          <p className="text-muted mb-4">
+          <h3 className="fw-bold text-white mb-2">Acceso Restringido</h3>
+          <p className="nexus-text-secondary mb-4">
             Debes iniciar sesión con tu cuenta para acceder a tu perfil y revisar el historial de pedidos.
           </p>
           <div className="d-flex justify-content-center gap-3">
@@ -231,23 +231,23 @@ export const ProfileView = () => {
             ) : (
               <div className="d-flex flex-column gap-3">
                 <div>
-                  <span className="text-muted small d-block">RUN / RUT</span>
-                  <span className="text-light fw-semibold">{currentUser.run || "No especificado"}</span>
+                  <span className="nexus-text-secondary small d-block">RUN / RUT</span>
+                  <span className="text-white fw-semibold">{currentUser.run || "No especificado"}</span>
                 </div>
                 <div>
-                  <span className="text-muted small d-block">Correo Electrónico</span>
-                  <span className="text-light fw-semibold">{currentUser.correo}</span>
+                  <span className="nexus-text-secondary small d-block">Correo Electrónico</span>
+                  <span className="text-white fw-semibold">{currentUser.correo}</span>
                 </div>
                 <div>
-                  <span className="text-muted small d-block">Región y Comuna</span>
-                  <span className="text-light fw-semibold">
+                  <span className="nexus-text-secondary small d-block">Región y Comuna</span>
+                  <span className="text-white fw-semibold">
                     {currentUser.comuna ? `${currentUser.comuna}, ` : ""}
                     {currentUser.region || "No especificada"}
                   </span>
                 </div>
                 <div>
-                  <span className="text-muted small d-block">Dirección de Despacho</span>
-                  <span className="text-light fw-semibold">{currentUser.direccion || "No registrada"}</span>
+                  <span className="nexus-text-secondary small d-block">Dirección de Despacho</span>
+                  <span className="text-white fw-semibold">{currentUser.direccion || "No registrada"}</span>
                 </div>
               </div>
             )}
@@ -266,8 +266,8 @@ export const ProfileView = () => {
 
             {misOrdenes.length === 0 ? (
               <div className="text-center py-5">
-                <i className="bi bi-receipt fs-1 text-muted mb-2 d-block"></i>
-                <p className="text-muted small mb-3">Aún no has registrado compras en Hardware Nexus.</p>
+                <i className="bi bi-receipt fs-1 nexus-text-secondary mb-2 d-block"></i>
+                <p className="nexus-text-secondary small mb-3">Aún no has registrado compras en Hardware Nexus.</p>
                 <Link to="/" className="btn btn-nexus btn-sm px-3">
                   Ir al Catálogo de Hardware
                 </Link>
@@ -279,23 +279,23 @@ export const ProfileView = () => {
                     <div className="d-flex flex-wrap justify-content-between align-items-center mb-2">
                       <div>
                         <span className="fw-bold text-info me-2">Orden #{orden.codigoOrden || orden.id}</span>
-                        <span className="text-muted small">{orden.fecha || "Reciente"}</span>
+                        <span className="nexus-text-secondary small">{orden.fecha || "Reciente"}</span>
                       </div>
                       <span className="badge bg-success">
                         <i className="bi bi-check2-circle me-1"></i> Pagado
                       </span>
                     </div>
 
-                    <div className="small text-muted mb-2">
-                      <strong>Despacho a:</strong> {orden.despacho?.direccion}, {orden.despacho?.comuna}
+                    <div className="small nexus-text-secondary mb-2">
+                      <strong className="text-white">Despacho a:</strong> {orden.despacho?.direccion}, {orden.despacho?.comuna}
                     </div>
 
                     <div className="border-top border-secondary pt-2 mt-1">
                       <div className="d-flex justify-content-between align-items-center">
-                        <span className="text-muted small">
+                        <span className="nexus-text-secondary small">
                           {orden.items?.length || 0} producto(s) comprados
                         </span>
-                        <span className="fw-bold text-light fs-6">
+                        <span className="fw-bold text-white fs-6">
                           Total: <span className="text-info">{formatPrice(orden.total)}</span>
                         </span>
                       </div>

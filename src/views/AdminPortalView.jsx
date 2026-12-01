@@ -358,8 +358,8 @@ export const AdminPortalView = () => {
               <div className="mb-3">
                 <i className="bi bi-shield-x fs-1 text-danger"></i>
               </div>
-              <h3 className="fw-bold text-light mb-2">Acceso Restringido al Portal de Gestión</h3>
-              <p className="text-muted mb-4">
+              <h3 className="fw-bold text-white mb-2">Acceso Restringido al Portal de Gestión</h3>
+              <p className="nexus-text-secondary mb-4">
                 Esta sección está reservada para personal autorizado (
                 <span className="badge bg-warning text-dark me-1">ADMINISTRADOR</span> o{" "}
                 <span className="badge bg-info text-dark">VENDEDOR</span>).
@@ -417,12 +417,12 @@ export const AdminPortalView = () => {
                 <i className={`bi ${isAdmin ? "bi-shield-lock-fill" : "bi-person-badge-fill"} me-1`}></i>
                 {isAdmin ? "MODO ADMINISTRADOR" : "MODO VENDEDOR (SOLO LECTURA)"}
               </span>
-              <span className="text-muted small">Hardware Nexus EV3</span>
+              <span className="nexus-text-secondary small">Hardware Nexus EV3</span>
             </div>
-            <h2 className="fw-extrabold text-light mb-0">
+            <h2 className="fw-extrabold text-white mb-0">
               {isAdmin ? "Panel de Control y Gestión Central" : "Portal de Consulta de Ventas y Catálogo"}
             </h2>
-            <p className="text-muted small mb-0 mt-1">
+            <p className="nexus-text-secondary small mb-0 mt-1">
               Sesión activa: <strong className="text-info">{currentUser?.nombre} {currentUser?.apellidos}</strong> ({currentUser?.correo})
             </p>
           </div>
@@ -505,9 +505,9 @@ export const AdminPortalView = () => {
               <div className="card bg-dark border-secondary p-3 shadow-sm h-100">
                 <div className="d-flex justify-content-between align-items-center">
                   <div>
-                    <span className="text-muted small text-uppercase fw-bold">Ventas Totales</span>
+                    <span className="nexus-text-secondary small text-uppercase fw-bold">Ventas Totales</span>
                     <h3 className="fw-bold text-success mb-0 mt-1">{formatPrice(totalVentas)}</h3>
-                    <small className="text-muted">{ordenes.length} pedidos procesados</small>
+                    <small className="nexus-text-secondary">{ordenes.length} pedidos procesados</small>
                   </div>
                   <div className="bg-success bg-opacity-10 text-success p-3 rounded-circle">
                     <i className="bi bi-cash-stack fs-3"></i>
@@ -520,9 +520,9 @@ export const AdminPortalView = () => {
               <div className="card bg-dark border-secondary p-3 shadow-sm h-100">
                 <div className="d-flex justify-content-between align-items-center">
                   <div>
-                    <span className="text-muted small text-uppercase fw-bold">Catálogo Activo</span>
+                    <span className="nexus-text-secondary small text-uppercase fw-bold">Catálogo Activo</span>
                     <h3 className="fw-bold text-info mb-0 mt-1">{productos.length} items</h3>
-                    <small className="text-muted">{totalStockUnidades} unidades en stock</small>
+                    <small className="nexus-text-secondary">{totalStockUnidades} unidades en stock</small>
                   </div>
                   <div className="bg-info bg-opacity-10 text-info p-3 rounded-circle">
                     <i className="bi bi-cpu fs-3"></i>
@@ -535,13 +535,13 @@ export const AdminPortalView = () => {
               <div className="card bg-dark border-secondary p-3 shadow-sm h-100">
                 <div className="d-flex justify-content-between align-items-center">
                   <div>
-                    <span className="text-muted small text-uppercase fw-bold">Stock Crítico</span>
-                    <h3 className={`fw-bold mb-0 mt-1 ${productosCriticos.length > 0 ? "text-danger" : "text-muted"}`}>
+                    <span className="nexus-text-secondary small text-uppercase fw-bold">Stock Crítico</span>
+                    <h3 className={`fw-bold mb-0 mt-1 ${productosCriticos.length > 0 ? "text-danger" : "text-success"}`}>
                       {productosCriticos.length} alertas
                     </h3>
-                    <small className="text-muted">Requieren reposición urgente</small>
+                    <small className="nexus-text-secondary">Requieren reposición urgente</small>
                   </div>
-                  <div className={`bg-opacity-10 p-3 rounded-circle ${productosCriticos.length > 0 ? "bg-danger text-danger" : "bg-secondary text-secondary"}`}>
+                  <div className={`bg-opacity-10 p-3 rounded-circle ${productosCriticos.length > 0 ? "bg-danger text-danger" : "bg-success text-success"}`}>
                     <i className="bi bi-exclamation-octagon fs-3"></i>
                   </div>
                 </div>
@@ -552,9 +552,9 @@ export const AdminPortalView = () => {
               <div className="card bg-dark border-secondary p-3 shadow-sm h-100">
                 <div className="d-flex justify-content-between align-items-center">
                   <div>
-                    <span className="text-muted small text-uppercase fw-bold">Usuarios Totales</span>
+                    <span className="nexus-text-secondary small text-uppercase fw-bold">Usuarios Totales</span>
                     <h3 className="fw-bold text-warning mb-0 mt-1">{usuarios.length} cuentas</h3>
-                    <small className="text-muted">
+                    <small className="nexus-text-secondary">
                       {usuarios.filter((u) => u.rol === "Administrador").length} admin, {usuarios.filter((u) => u.rol !== "Administrador").length} clientes
                     </small>
                   </div>
@@ -579,14 +579,14 @@ export const AdminPortalView = () => {
                 </div>
                 <div className="card-body p-0">
                   {productosCriticos.length === 0 ? (
-                    <div className="p-4 text-center text-muted">
+                    <div className="p-4 text-center nexus-text-secondary">
                       <i className="bi bi-check-circle-fill text-success fs-2 mb-2 d-block"></i>
                       ¡Excelente! No hay componentes con nivel de stock por debajo del umbral crítico.
                     </div>
                   ) : (
                     <div className="table-responsive">
-                      <table className="table table-dark table-hover mb-0 align-middle">
-                        <thead className="table-secondary small text-uppercase">
+                      <table className="table table-dark table-nexus table-hover mb-0 align-middle">
+                        <thead className="table-nexus-head small text-uppercase">
                           <tr>
                             <th>Producto</th>
                             <th className="text-center">Stock Actual</th>
@@ -597,11 +597,11 @@ export const AdminPortalView = () => {
                         <tbody>
                           {productosCriticos.map((p) => (
                             <tr key={p.id}>
-                              <td className="small fw-semibold text-light">{p.nombre}</td>
+                              <td className="small fw-semibold text-white">{p.nombre}</td>
                               <td className="text-center">
                                 <span className="badge bg-danger">{p.stock} un.</span>
                               </td>
-                              <td className="text-center text-muted small">{p.stock_critico || 2} un.</td>
+                              <td className="text-center nexus-text-secondary small">{p.stock_critico || 2} un.</td>
                               <td className="text-end">
                                 <div className="btn-group btn-group-sm">
                                   <button
@@ -646,13 +646,13 @@ export const AdminPortalView = () => {
                 </div>
                 <div className="card-body p-0">
                   {ordenes.length === 0 ? (
-                    <div className="p-4 text-center text-muted">
+                    <div className="p-4 text-center nexus-text-secondary">
                       Aún no se registran pedidos en la base de datos.
                     </div>
                   ) : (
                     <div className="table-responsive">
-                      <table className="table table-dark table-hover mb-0 align-middle">
-                        <thead className="table-secondary small text-uppercase">
+                      <table className="table table-dark table-nexus table-hover mb-0 align-middle">
+                        <thead className="table-nexus-head small text-uppercase">
                           <tr>
                             <th>Boleta</th>
                             <th>Cliente</th>
@@ -758,8 +758,8 @@ export const AdminPortalView = () => {
           <div className="card bg-dark border-secondary shadow-sm">
             <div className="card-body p-0">
               <div className="table-responsive">
-                <table className="table table-dark table-hover mb-0 align-middle">
-                  <thead className="table-secondary small text-uppercase">
+                <table className="table table-dark table-nexus table-hover mb-0 align-middle">
+                  <thead className="table-nexus-head small text-uppercase">
                     <tr>
                       <th style={{ width: "60px" }}>Img</th>
                       <th>Código</th>
@@ -774,7 +774,7 @@ export const AdminPortalView = () => {
                   <tbody>
                     {filteredProducts.length === 0 ? (
                       <tr>
-                        <td colSpan="8" className="text-center py-4 text-muted">
+                        <td colSpan="8" className="text-center py-4 nexus-text-secondary">
                           No se encontraron productos con los criterios ingresados.
                         </td>
                       </tr>
@@ -795,10 +795,10 @@ export const AdminPortalView = () => {
                                 }}
                               />
                             </td>
-                            <td className="small text-muted font-monospace">{p.id}</td>
+                            <td className="small nexus-text-secondary font-monospace">{p.id}</td>
                             <td>
-                              <div className="fw-semibold text-light small">{p.nombre}</div>
-                              <small className="text-muted d-block text-truncate" style={{ maxWidth: "260px" }}>
+                              <div className="fw-semibold text-white small">{p.nombre}</div>
+                              <small className="nexus-text-secondary d-block text-truncate" style={{ maxWidth: "260px" }}>
                                 {p.especificaciones || p.descripcion}
                               </small>
                             </td>
@@ -809,18 +809,18 @@ export const AdminPortalView = () => {
                               {p.enOferta && p.precioOferta ? (
                                 <div>
                                   <span className="text-info fw-bold">{formatPrice(p.precioOferta)}</span>
-                                  <small className="text-muted text-decoration-line-through d-block">
+                                  <small className="nexus-text-subtle text-decoration-line-through d-block">
                                     {formatPrice(p.precio)}
                                   </small>
                                 </div>
                               ) : (
-                                <span className="text-light fw-bold">{formatPrice(p.precio)}</span>
+                                <span className="text-white fw-bold">{formatPrice(p.precio)}</span>
                               )}
                             </td>
                             <td className="text-center">
                               <div className="d-flex align-items-center justify-content-center gap-1">
                                 <button
-                                  className="btn btn-sm btn-outline-secondary py-0 px-1"
+                                  className="btn btn-sm btn-outline-secondary text-light py-0 px-1"
                                   onClick={() => handleQuickStockAdjustment(p, -1)}
                                   disabled={p.stock <= 0}
                                   title="Restar 1"
@@ -831,7 +831,7 @@ export const AdminPortalView = () => {
                                   {p.stock}
                                 </span>
                                 <button
-                                  className="btn btn-sm btn-outline-secondary py-0 px-1"
+                                  className="btn btn-sm btn-outline-secondary text-light py-0 px-1"
                                   onClick={() => handleQuickStockAdjustment(p, 1)}
                                   title="Sumar 1"
                                 >
@@ -844,7 +844,7 @@ export const AdminPortalView = () => {
                               {p.enOferta ? (
                                 <span className="badge bg-danger">OFERTA</span>
                               ) : (
-                                <span className="text-muted small">—</span>
+                                <span className="nexus-text-secondary small">—</span>
                               )}
                             </td>
                             <td className="text-end">
@@ -893,7 +893,7 @@ export const AdminPortalView = () => {
                 <h5 className="fw-bold text-light mb-3">
                   <i className="bi bi-folder-plus text-info me-2"></i> Crear Nueva Categoría
                 </h5>
-                <p className="text-muted small mb-3">
+                <p className="nexus-text-secondary small mb-3">
                   Las categorías permiten organizar el catálogo en la tienda y facilitan la navegación de los clientes.
                 </p>
                 <form onSubmit={handleAddCategory}>
@@ -925,8 +925,8 @@ export const AdminPortalView = () => {
                 </div>
                 <div className="card-body p-0">
                   <div className="table-responsive">
-                    <table className="table table-dark table-hover mb-0 align-middle">
-                      <thead className="table-secondary small text-uppercase">
+                    <table className="table table-dark table-nexus table-hover mb-0 align-middle">
+                      <thead className="table-nexus-head small text-uppercase">
                         <tr>
                           <th>Nombre</th>
                           <th className="text-center">Productos Asociados</th>
@@ -1000,7 +1000,7 @@ export const AdminPortalView = () => {
                   <option value="Cancelado">Cancelado</option>
                 </select>
               </div>
-              <div className="col-12 col-md-3 text-md-end text-muted small">
+              <div className="col-12 col-md-3 text-md-end nexus-text-secondary small">
                 Mostrando {filteredOrders.length} de {ordenes.length} órdenes
               </div>
             </div>
@@ -1010,8 +1010,8 @@ export const AdminPortalView = () => {
           <div className="card bg-dark border-secondary shadow-sm">
             <div className="card-body p-0">
               <div className="table-responsive">
-                <table className="table table-dark table-hover mb-0 align-middle">
-                  <thead className="table-secondary small text-uppercase">
+                <table className="table table-dark table-nexus table-hover mb-0 align-middle">
+                  <thead className="table-nexus-head small text-uppercase">
                     <tr>
                       <th>Boleta</th>
                       <th>Fecha</th>
@@ -1026,7 +1026,7 @@ export const AdminPortalView = () => {
                   <tbody>
                     {filteredOrders.length === 0 ? (
                       <tr>
-                        <td colSpan="8" className="text-center py-4 text-muted">
+                        <td colSpan="8" className="text-center py-4 nexus-text-secondary">
                           No se encontraron órdenes registradas.
                         </td>
                       </tr>
@@ -1034,12 +1034,12 @@ export const AdminPortalView = () => {
                       filteredOrders.map((o, idx) => (
                         <tr key={o.codigoOrden || idx} data-testid={`order-row-${o.codigoOrden || o.numeroBoleta}`}>
                           <td className="small text-info fw-bold">#{o.numeroBoleta || o.codigoOrden}</td>
-                          <td className="small text-muted">{o.fecha || "Reciente"}</td>
+                          <td className="small nexus-text-secondary">{o.fecha || "Reciente"}</td>
                           <td className="small">
-                            <div className="fw-semibold text-light">{o.cliente?.nombre} {o.cliente?.apellidos}</div>
-                            <small className="text-muted">{o.cliente?.correo}</small>
+                            <div className="fw-semibold text-white">{o.cliente?.nombre} {o.cliente?.apellidos}</div>
+                            <small className="nexus-text-secondary">{o.cliente?.correo}</small>
                           </td>
-                          <td className="small text-muted">
+                          <td className="small nexus-text-secondary">
                             {o.despacho?.comuna}, {o.despacho?.region}
                           </td>
                           <td className="text-center small">
@@ -1131,8 +1131,8 @@ export const AdminPortalView = () => {
           <div className="card bg-dark border-secondary shadow-sm">
             <div className="card-body p-0">
               <div className="table-responsive">
-                <table className="table table-dark table-hover mb-0 align-middle">
-                  <thead className="table-secondary small text-uppercase">
+                <table className="table table-dark table-nexus table-hover mb-0 align-middle">
+                  <thead className="table-nexus-head small text-uppercase">
                     <tr>
                       <th>RUN</th>
                       <th>Nombre y Apellidos</th>
@@ -1147,8 +1147,8 @@ export const AdminPortalView = () => {
                       const isCurrent = currentUser?.id === u.id;
                       return (
                         <tr key={u.id || u.correo} data-testid={`user-row-${u.id}`}>
-                          <td className="small text-muted font-monospace">{u.run || "N/A"}</td>
-                          <td className="small fw-semibold text-light">
+                          <td className="small nexus-text-secondary font-monospace">{u.run || "N/A"}</td>
+                          <td className="small fw-semibold text-white">
                             {u.nombre} {u.apellidos}
                             {isCurrent && <span className="badge bg-primary ms-2">Tú</span>}
                           </td>
@@ -1164,7 +1164,7 @@ export const AdminPortalView = () => {
                               {u.rol}
                             </span>
                           </td>
-                          <td className="small text-muted">
+                          <td className="small nexus-text-secondary">
                             {u.comuna || "N/A"}, {u.region || "Chile"}
                           </td>
                           <td className="text-end">
@@ -1427,16 +1427,16 @@ export const AdminPortalView = () => {
                     <p className="small mb-1">
                       <strong>Comuna/Región:</strong> {selectedOrder.despacho?.comuna}, {selectedOrder.despacho?.region}
                     </p>
-                    <p className="small mb-0 fst-italic text-muted">
-                      <strong>Indicaciones:</strong> {selectedOrder.despacho?.indicaciones || "Ninguna."}
+                    <p className="small mb-0 fst-italic nexus-text-secondary">
+                      <strong className="text-white">Indicaciones:</strong> {selectedOrder.despacho?.indicaciones || "Ninguna."}
                     </p>
                   </div>
                 </div>
 
                 <h6 className="text-info fw-bold mb-3">Productos Comprados</h6>
                 <div className="table-responsive border border-secondary rounded">
-                  <table className="table table-dark table-hover mb-0 align-middle">
-                    <thead className="table-secondary small text-uppercase">
+                  <table className="table table-dark table-nexus table-hover mb-0 align-middle">
+                    <thead className="table-nexus-head small text-uppercase">
                       <tr>
                         <th>Producto</th>
                         <th className="text-center">Precio</th>
@@ -1447,10 +1447,10 @@ export const AdminPortalView = () => {
                     <tbody>
                       {(selectedOrder.items || []).map((item, idx) => (
                         <tr key={item.id || idx}>
-                          <td className="small fw-semibold">{item.nombre}</td>
+                          <td className="small fw-semibold text-white">{item.nombre}</td>
                           <td className="text-center small text-info">{formatPrice(item.precio)}</td>
-                          <td className="text-center small">{item.cantidad}</td>
-                          <td className="text-end small fw-bold text-light">
+                          <td className="text-center small text-white">{item.cantidad}</td>
+                          <td className="text-end small fw-bold text-white">
                             {formatPrice((item.precio || 0) * (item.cantidad || 1))}
                           </td>
                         </tr>
@@ -1461,10 +1461,10 @@ export const AdminPortalView = () => {
 
                 <div className="d-flex justify-content-between align-items-center mt-4 pt-3 border-top border-secondary">
                   <div>
-                    <span className="text-muted small">Estado actual: </span>
+                    <span className="nexus-text-secondary small">Estado actual: </span>
                     <span className="badge bg-primary fs-6">{selectedOrder.estado || "Pagado"}</span>
                   </div>
-                  <div className="fs-5 fw-bold text-light">
+                  <div className="fs-5 fw-bold text-white">
                     Total: <span className="text-info">{formatPrice(selectedOrder.total)}</span>
                   </div>
                 </div>

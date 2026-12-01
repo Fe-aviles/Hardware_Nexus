@@ -8,8 +8,8 @@ export const PlaceholderView = ({ title, description, badge = "Módulo en Constr
         <span className="badge bg-warning text-dark text-uppercase px-3 py-2 mx-auto mb-3">
           {badge}
         </span>
-        <h2 className="fw-bold text-light mb-2">{title}</h2>
-        <p className="text-muted lead fs-6 mx-auto mb-4" style={{ maxWidth: "600px" }}>
+        <h2 className="fw-bold text-white mb-2">{title}</h2>
+        <p className="nexus-text-secondary lead fs-6 mx-auto mb-4" style={{ maxWidth: "600px" }}>
           {description}
         </p>
         <div>

@@ -64,8 +64,8 @@ export const HomeView = () => {
       <div className="hero-banner text-center text-md-start d-flex flex-column flex-md-row align-items-center justify-content-between">
         <div className="mb-3 mb-md-0">
           <span className="badge bg-primary text-uppercase px-3 py-2 mb-2">Nueva Colección 2026</span>
-          <h1 className="display-5 fw-extrabold text-light mb-2">Potencia tu setup al siguiente nivel</h1>
-          <p className="lead text-muted mb-0">
+          <h1 className="display-5 fw-extrabold text-white mb-2">Potencia tu setup al siguiente nivel</h1>
+          <p className="lead nexus-text-secondary mb-0">
             Encuentra procesadores de última generación y tarjetas gráficas con stock inmediato y envíos a todo Chile.
           </p>
         </div>
@@ -80,7 +80,7 @@ export const HomeView = () => {
       <div id="catalogo" className="card bg-dark border-secondary p-3 mb-4 rounded-3 shadow-sm">
         <div className="row g-3 align-items-center">
           <div className="col-12 col-md-6 col-lg-5">
-            <label className="form-label text-muted small mb-1">Filtrar por Categoría:</label>
+            <label className="form-label nexus-text-secondary small mb-1">Filtrar por Categoría:</label>
             <div className="d-flex flex-wrap gap-2">
               {categories.map((cat) => (
                 <button
@@ -97,7 +97,7 @@ export const HomeView = () => {
           </div>
 
           <div className="col-12 col-md-6 col-lg-4 ms-auto">
-            <label className="form-label text-muted small mb-1">Ordenar por:</label>
+            <label className="form-label nexus-text-secondary small mb-1">Ordenar por:</label>
             <select
               className="form-select form-select-sm bg-dark text-light border-secondary"
               value={sortBy}
@@ -113,7 +113,7 @@ export const HomeView = () => {
 
         {searchQuery && (
           <div className="mt-3 pt-2 border-top border-secondary d-flex justify-content-between align-items-center">
-            <span className="text-muted small">
+            <span className="nexus-text-secondary small">
               Resultados para la búsqueda: <strong className="text-info">"{searchQuery}"</strong>
             </span>
             <span className="badge bg-secondary">{filteredProducts.length} encontrados</span>
@@ -129,9 +129,9 @@ export const HomeView = () => {
           ))
         ) : (
           <div className="col-12 text-center py-5">
-            <i className="bi bi-search fs-1 text-muted mb-3 d-block"></i>
-            <h4 className="text-light">No encontramos productos que coincidan con tu criterio</h4>
-            <p className="text-muted">Intenta cambiar la categoría o limpiar el término de búsqueda.</p>
+            <i className="bi bi-search fs-1 nexus-text-secondary mb-3 d-block"></i>
+            <h4 className="text-white">No encontramos productos que coincidan con tu criterio</h4>
+            <p className="nexus-text-secondary">Intenta cambiar la categoría o limpiar el término de búsqueda.</p>
             <button
               className="btn btn-nexus-outline mt-2"
               onClick={() => {

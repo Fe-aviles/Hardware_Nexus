@@ -19,8 +19,8 @@ export const ContactView = () => {
       <div className="row justify-content-center">
         <div className="col-12 col-lg-8">
           <div className="card bg-dark border-secondary p-4 p-md-5 rounded-4 shadow-sm">
-            <h2 className="fw-extrabold text-light mb-2">Contacto & Soporte Técnico</h2>
-            <p className="text-muted mb-4">
+            <h2 className="fw-extrabold text-white mb-2">Contacto & Soporte Técnico</h2>
+            <p className="nexus-text-secondary mb-4">
               ¿Tienes dudas con la compatibilidad de tus piezas o necesitas asesoría personalizada? Escríbenos.
             </p>
 

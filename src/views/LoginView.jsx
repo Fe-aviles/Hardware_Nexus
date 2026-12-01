@@ -96,8 +96,8 @@ export const LoginView = () => {
               <div className="d-inline-flex p-3 rounded-circle bg-primary bg-opacity-25 text-info mb-3">
                 <i className="bi bi-person-lock fs-1"></i>
               </div>
-              <h2 className="fw-bold text-light mb-1">Iniciar Sesión</h2>
-              <p className="text-muted small">
+              <h2 className="fw-bold text-white mb-1">Iniciar Sesión</h2>
+              <p className="nexus-text-secondary small">
                 Accede a tu cuenta de cliente o administración en Hardware Nexus
               </p>
             </div>
@@ -213,7 +213,7 @@ export const LoginView = () => {
 
             {/* Enlace a Registro */}
             <div className="text-center pt-3 border-top border-secondary">
-              <span className="text-muted small">¿Aún no tienes una cuenta? </span>
+              <span className="nexus-text-secondary small">¿Aún no tienes una cuenta? </span>
               <Link to="/registro" className="text-info small fw-bold text-decoration-none">
                 Regístrate aquí
               </Link>
